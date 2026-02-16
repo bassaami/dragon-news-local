@@ -1,22 +1,23 @@
 import React from 'react';
 import { FaBookmark, FaShareAlt, FaEye, FaStar, FaRegStar } from 'react-icons/fa';
+import { Link } from 'react-router';
 
 const NewsCard = ({ news }) => {
-  const { title, author, image_url, details, rating, total_view } = news;
+  const { title, author, image_url, details, rating, total_view, id } = news;
 
   // Formatting date to look like: 2025-04-22
   const formattedDate = new Date(author.published_date).toISOString().split('T')[0];
 
   return (
     <div className="card w-full max-w-xl bg-base-100 border border-gray-200 rounded-lg shadow-sm overflow-hidden mb-6">
-      
+
       {/* Header Section */}
       <div className="flex items-center justify-between p-4 bg-base-200">
         <div className="flex items-center  gap-3">
-          <img 
-            src={author.img} 
-            alt={author.name} 
-            className="w-10 h-10 rounded-full object-cover" 
+          <img
+            src={author.img}
+            alt={author.name}
+            className="w-10 h-10 rounded-full object-cover"
           />
           <div>
             <h4 className="font-bold text-gray-800 text-sm leading-tight">{author.name}</h4>
@@ -37,10 +38,10 @@ const NewsCard = ({ news }) => {
 
         {/* Thumbnail Image */}
         <figure className="mb-4">
-          <img 
-            src={image_url} 
-            alt="news thumbnail" 
-            className="w-full h-72 object-cover rounded-md" 
+          <img
+            src={image_url}
+            alt="news thumbnail"
+            className="w-full h-72 object-cover rounded-md"
           />
         </figure>
 
@@ -48,10 +49,10 @@ const NewsCard = ({ news }) => {
         <p className="text-gray-600 text-sm mb-4">
           {details.length > 250 ? (
             <>
-              {details.slice(0, 180)}... 
-              <span className="text-orange-500 font-semibold cursor-pointer hover:underline block mt-1">
+              {details.slice(0, 180)}...
+              <Link to={`/news-more/${id}`} className="text-gray-800 font-semibold cursor-pointer hover:underline block mt-1">
                 Read More
-              </span>
+              </Link>
             </>
           ) : details}
         </p>

@@ -7,6 +7,7 @@ import CategoryNews from "../Pages/CategoryNews";
 import Login from "../Pages/Login";
 import SignUp from "../Pages/SignUp";
 import AuthenLay from "../Layout/AuthenLay";
+import NewsMore from "../Pages/NewsMore";
 // import { RouterProvider } from "react-router/dom";
 
 const router = createBrowserRouter(
@@ -24,7 +25,12 @@ const router = createBrowserRouter(
                     element: <CategoryNews></CategoryNews>,
                     loader: () => fetch("/news.json"),
 
-                }
+                },
+                {
+            path: "/news-more/:id",
+            element: <NewsMore></NewsMore>,
+            loader: () => fetch("/news.json"),
+        }
             ]
         },
         {
@@ -40,6 +46,10 @@ const router = createBrowserRouter(
                     element: <SignUp></SignUp>
                 },
             ]
+        },
+        {
+            path: "/news-more/:id",
+            element: <NewsMore></NewsMore>,
         }
     ]
 );
