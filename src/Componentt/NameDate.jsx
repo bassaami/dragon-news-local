@@ -9,7 +9,7 @@ const NameDate = () => {
             <img src={logo} className='w-[400px]' alt="" />
             <p className="text-accent">Journalism Without Fear or Favour</p>
             <p className="text-accent font-semibold ">
-                {format(new Date(), "EEEE, MMMM MM, yyyy ")}
+                {format(new Date(), " EEEE, MMMM dd, yyyy ")}
             </p>
         </div>
     );

@@ -4,6 +4,9 @@ import { createBrowserRouter } from "react-router";
 import HomeLay from "../Layout/HomeLay";
 import Homee from "../Pages/Homee";
 import CategoryNews from "../Pages/CategoryNews";
+import Login from "../Pages/Login";
+import SignUp from "../Pages/SignUp";
+import AuthenLay from "../Layout/AuthenLay";
 // import { RouterProvider } from "react-router/dom";
 
 const router = createBrowserRouter(
@@ -20,10 +23,24 @@ const router = createBrowserRouter(
                     path: "/category/:id",
                     element: <CategoryNews></CategoryNews>,
                     loader: () => fetch("/news.json"),
-                    
+
                 }
             ]
         },
+        {
+            path: "/authen",
+            element: <AuthenLay></AuthenLay>,
+            children: [
+                {
+                    path: "/authen/login",
+                    element: <Login></Login>
+                },
+                {
+                    path: "/authen/signup",
+                    element: <SignUp></SignUp>
+                },
+            ]
+        }
     ]
 );
 
