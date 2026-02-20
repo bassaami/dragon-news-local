@@ -32,7 +32,7 @@ let {createUser, setUser} = use(AuthContext)
     }
 
     return (
-        <div className='flex justify-center min-h-screen items-center'>
+        <div className='flex justify-center min-h-[60%] items-center'>
             <div className="card  bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
                 <h2 className="font-semibold text-2xl text-center py-5">Register your account</h2>
 

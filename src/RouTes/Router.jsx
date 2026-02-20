@@ -9,6 +9,7 @@ import SignUp from "../Pages/SignUp";
 import AuthenLay from "../Layout/AuthenLay";
 import NewsMore from "../Pages/NewsMore";
 import News2more from "../Pages/News2more";
+import PrivateRoute from "../Provider/PrivateRoute";
 // import { RouterProvider } from "react-router/dom";
 
 const router = createBrowserRouter(
@@ -29,7 +30,7 @@ const router = createBrowserRouter(
                 },
                 {
                     path: "/news-more/:id",
-                    element: <News2more></News2more>,
+                    element: <PrivateRoute><News2more></News2more></PrivateRoute>,
                     loader: () => fetch("/news.json"),
                 }
             ]
