@@ -16,11 +16,11 @@ let [err, setErr] = useState("")
         let form = e.target
         let email = form.email.value
         let password = form.password.value
-        console.log({ email, password });
+        // console.log({ email, password });
 
         LogIn(email, password).then(result => {
-            let user = result.user; console.log(user)
-
+            let user = result.user;
+            //  console.log(user)
             navigate(`${location.state ? location.state : "/"}`)
         })
             .catch((error) => {

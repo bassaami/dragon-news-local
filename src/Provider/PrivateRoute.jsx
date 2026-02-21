@@ -9,7 +9,7 @@ const PrivateRoute = ({ children }) => {
     let { usser, loading } = use(AuthContext)
     // console.log(usser, loading)
     let location = useLocation()
-    console.log(location);
+    // console.log(location);
 
     if(loading) {
         return     <Loadingg></Loadingg>

@@ -12,7 +12,7 @@ const AuthProvider = ({ children }) => {
     const [usser, setUser] = useState(null)
 
     const [loading, setLoading] = useState(true)
-    console.log(usser, loading)
+    // console.log(usser, loading)
 
     let createUser = (email, password) => {
         setLoading(true)

@@ -1,17 +1,21 @@
 import React from 'react';
-import { Outlet } from 'react-router';
+import { Outlet, useNavigation } from 'react-router';
 import NameDate from '../Componentt/NameDate';
 import BreakingNew from '../Componentt/BreakingNew';
 import NavBar from '../Componentt/NavBar';
 import LeftAside from '../Componentt/LeftAside';
 import RightAside from '../Componentt/RightAside';
+import Loadingg from '../Componentt/Loadingg';
 
 const HomeLay = () => {
+
+    let { state } = useNavigation()
+
     return (
         <div>
-            <header>                
+            <header>
                 <NameDate></NameDate>
-
+                
                 <section className='w-11/12 mx-auto my-3'>
                     <BreakingNew></BreakingNew>
                 </section>
@@ -29,7 +33,8 @@ const HomeLay = () => {
                 </aside>
 
                 <section className="main col-span-6">
-                    <Outlet></Outlet>
+                    {state == "loading" ? <Loadingg></Loadingg> : <Outlet></Outlet>}
+
                 </section>
 
                 <aside className='col-span-3 sticky top-2 h-fit'>

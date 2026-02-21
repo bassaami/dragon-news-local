@@ -1,21 +1,22 @@
 import React, { use, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../Provider/AuthProvider';
 
 const SignUp = () => {
 
     let { createUser, setUser, updateUser } = use(AuthContext)
     let [nameErr, setNameErr] = useState("")
+let navigate = useNavigate()
 
     const handleRegister = (e) => {
         e.preventDefault()
-        console.log(e.target);
+        // console.log(e.target);
         let form = e.target
         let name = form.name.value
         let photo = form.photo.value
         let email = form.email.value
         let password = form.password.value
-        console.log({ name, photo, email, password });
+        // console.log({ name, photo, email, password });
 
         if (name.length < 5) {
             setNameErr("Name should be more than 5 character")
@@ -28,13 +29,13 @@ const SignUp = () => {
             updateUser({ displayName: name, photoURL: photo }).then(() => {
                 // Profile updated!
                 setUser({ ...user, displayName: name, photoURL: photo })
+                navigate("/")
                 // ...
             }).catch((error) => {
                 // An error occurred
                 setUser(user)
                 console.log(error);
             });
-
             // ...
         }).catch((error) => {
             // const errorCode = error.code;
