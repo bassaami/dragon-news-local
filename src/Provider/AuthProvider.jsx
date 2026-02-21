@@ -1,5 +1,5 @@
 import React, { createContext, useEffect, useState } from 'react';
-import { getAuth, createUserWithEmailAndPassword, onAuthStateChanged, signOut, signInWithEmailAndPassword } from "firebase/auth";
+import { getAuth, createUserWithEmailAndPassword, onAuthStateChanged, signOut, signInWithEmailAndPassword, updateProfile } from "firebase/auth";
 import app from "../FireBase/firebase.config"
 // import { AuthContext } from './AuthContext';
 
@@ -9,16 +9,18 @@ const auth = getAuth(app);
 
 const AuthProvider = ({ children }) => {
 
-    const [usser, setUser] = useState(null)    
+    const [usser, setUser] = useState(null)
 
     const [loading, setLoading] = useState(true)
     console.log(usser, loading)
 
     let createUser = (email, password) => {
+        setLoading(true)
         return createUserWithEmailAndPassword(auth, email, password)
     }
 
     let LogIn = (email, password) => {
+        setLoading(true)
         return signInWithEmailAndPassword(auth, email, password)
     }
 
@@ -35,12 +37,20 @@ const AuthProvider = ({ children }) => {
 
     }, [])
 
+    let updateUser = (updatedData) => {
+        return updateProfile(auth.currentUser, updatedData)
+
+    }
+
     let LogOutt = () => {
         return signOut(auth)
     }
 
 
-    const authData = { usser, setUser, createUser, LogIn, LogOutt, loading, setLoading }
+    const authData = {
+        usser, setUser, createUser, LogIn, LogOutt, loading, setLoading,
+        updateUser,
+    }
 
     return <AuthContext value={authData}>   {children} </AuthContext>
 };

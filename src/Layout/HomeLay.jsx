@@ -9,7 +9,7 @@ import RightAside from '../Componentt/RightAside';
 const HomeLay = () => {
     return (
         <div>
-            <header>
+            <header>                
                 <NameDate></NameDate>
 
                 <section className='w-11/12 mx-auto my-3'>

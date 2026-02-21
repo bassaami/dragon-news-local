@@ -1,10 +1,11 @@
-import React, { use } from 'react';
+import React, { use, useState } from 'react';
 import { Link } from 'react-router';
 import { AuthContext } from '../Provider/AuthProvider';
 
 const SignUp = () => {
 
-let {createUser, setUser} = use(AuthContext)
+    let { createUser, setUser, updateUser } = use(AuthContext)
+    let [nameErr, setNameErr] = useState("")
 
     const handleRegister = (e) => {
         e.preventDefault()
@@ -14,20 +15,33 @@ let {createUser, setUser} = use(AuthContext)
         let photo = form.photo.value
         let email = form.email.value
         let password = form.password.value
-        console.log({ name, photo, email, password});
+        console.log({ name, photo, email, password });
+
+        if (name.length < 5) {
+            setNameErr("Name should be more than 5 character")
+            return
+        } else { setNameErr("") }
 
         createUser(email, password).then((userCredential) => {
-    // Signed up 
-    const user = userCredential.user;
-    setUser(user)
-    // ...
-  })
-  .catch((error) => {
-    // const errorCode = error.code;
-    const errorMessage = error.message;
-    console.log(errorMessage);
-    // ..
-  });
+            // Signed up 
+            const user = userCredential.user;
+            updateUser({ displayName: name, photoURL: photo }).then(() => {
+                // Profile updated!
+                setUser({ ...user, displayName: name, photoURL: photo })
+                // ...
+            }).catch((error) => {
+                // An error occurred
+                setUser(user)
+                console.log(error);
+            });
+
+            // ...
+        }).catch((error) => {
+            // const errorCode = error.code;
+            const errorMessage = error.message;
+            console.log(errorMessage);
+            // ..
+        });
 
     }
 
@@ -37,10 +51,11 @@ let {createUser, setUser} = use(AuthContext)
                 <h2 className="font-semibold text-2xl text-center py-5">Register your account</h2>
 
                 <form onSubmit={handleRegister} className="card-body">
-                    <fieldset className="fieldset">
+                    < fieldset className="fieldset">
                         {/* name */}
                         <label className="label">Name</label>
                         <input name='name' type="text" className="input" placeholder="Name" />
+                        {nameErr && <p className="text-red-500"> {nameErr}   </p>}
                         {/* URL */}
                         <label className="label">Photo</label>
                         <input name='photo' type="link" className="input" placeholder="Photo URL" />
